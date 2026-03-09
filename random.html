@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Synced Trading Timer</title>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+margin-top:100px;
+}
+
+#number{
+font-size:80px;
+font-weight:bold;
+margin:20px;
+}
+
+#clock{
+font-size:22px;
+}
+
+#countdown{
+font-size:28px;
+margin-top:10px;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+font-size:16px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Trading Style Timer</h2>
+
+<div id="number">-</div>
+<div id="clock"></div>
+<div id="countdown"></div>
+
+<button onclick="mode=30">30s Mode</button>
+<button onclick="mode=60">1m Mode</button>
+
+<script>
+
+let mode = 30;
+let lastRound = -1;
+
+function randomNumber(){
+let n = Math.floor(Math.random()*10);
+document.getElementById("number").innerText = n;
+}
+
+function update(){
+
+let now = Date.now(); // milliseconds
+let seconds = Math.floor(now/1000);
+
+let round = Math.floor(seconds / mode);
+
+if(round !== lastRound){
+randomNumber();
+lastRound = round;
+}
+
+let remain = mode - (seconds % mode);
+
+document.getElementById("countdown").innerText =
+"Next round in: " + remain + "s";
+
+let d = new Date();
+document.getElementById("clock").innerText =
+"Local Time: " + d.toLocaleTimeString();
+
+}
+
+setInterval(update,1000);
+
+randomNumber();
+
+</script>
+
+</body>
+</html>
